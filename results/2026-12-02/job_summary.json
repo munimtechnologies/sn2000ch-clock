@@ -1,0 +1,70 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "sn2000ch-clock-v1",
+ "id": "b41ca43d481e",
+ "field": "near-misses",
+ "run": "20261128T042203Z-near-misses",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-02T11:28:33.026450+00:00",
+ "finished_at": "2026-12-02T13:04:07.106165+00:00",
+ "duration_seconds": 5734,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 300.0
+ },
+ "peak_memory_gb": 0.11,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -r requirements.txt",
+   "exit": 0,
+   "seconds": 13
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python -m unittest -v test_sn_grade",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python job.py --data-dir /data --out-dir /out",
+   "exit": 0,
+   "seconds": 4181
+  }
+ ],
+ "out_files": [
+  "bins_zg.csv",
+  "bins_zr.csv",
+  "epochs.csv",
+  "results.json",
+  "scan_control_zg.csv",
+  "scan_control_zr.csv",
+  "scan_test_zg.csv",
+  "scan_test_zr.csv",
+  "summary.md",
+  "windows_control_zg.csv",
+  "windows_control_zr.csv",
+  "windows_test_zg.csv",
+  "windows_test_zr.csv"
+ ],
+ "out_files_total": 13,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-python stdout] 385\n  period fit: linear {'P': 198.23232291926993, 'P_err': 0.8538707467431935, 'rms': 36.96382694631931, 'n': 21} | quadratic {'P_at_nbar': 198.32962919683536, 'nbar': 29.0, 'dP_dn': -0.6331665422138865, 'dP_dn_err': 0.1868390616150991, 'Pdot': -0.0031547909427697383, 'Pdot_err': 0.0009309370284758302, 'S': 3.388833880563218, 'rms': 29.67283836483721}\n  test peaks [(43, 60321.46512884839), (45, 60677.44758417717)] | forecast [{'n': 48, 'on_centre': 61328.54, 'on_start': 61278.365, 'on_end': 61378.715000000004}, {'n': 49, 'on_centre': 61529.240000000005, 'on_start': 61479.065, 'on_end': 61579.41500000001}, {'n': 50, 'on_centre': 61729.94, 'on_start': 61679.765, 'on_end': 61780.115000000005}]\n\nlog: {\"query\": \"https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?POS=163.17188956883,36.66917559337&WHERE=obsjd%3E2458194.5&COLUMNS=obsjd,filefracday,field,ccdid,qid,filtercode,imgtypecode,infobits,maglimit,seeing&ct=csv\", \"n_rows\": 2318, \"rejected\": {\"filter\": 175, \"infobits\": 297, \"maglimit\": 292, \"seeing\": 43}, \"n_selected\": 1511, \"fetch_fail\": 4, \"phot_fail\": 0, \"errors\": {\"HTTPError: 404 HTTP Error 404: Not Found\": 4}, \"first_mjd\": 58202.2756829001, \"last_mjd\": 61314.52583329985}\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261128T042203Z-near-misses\\sn)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-ztf-sn2000ch, kept for later jobs)"
+ },
+ "note": ""
+}
